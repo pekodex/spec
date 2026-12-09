@@ -1,0 +1,93 @@
+{
+  "name": "HTML Preset Inheritance — Madara child manifest",
+  "presets": {
+    "presets/madara.json": "sources/presets/madara.json"
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "extends": "presets/madara.json",
+    "id": "demo-madara",
+    "name": "Demo Madara",
+    "baseUrl": "https://demo-madara.example",
+    "languages": ["en"]
+  },
+  "language": "en",
+  "mocks": [
+    {
+      "method": "GET",
+      "urlContains": "/manga/page/1/?m_orderby=views",
+      "body": "<html><body><div class='page-item-detail'><div class='post-title'><a href='https://demo-madara.example/manga/omni-reader/'>Omniscient Reader</a></div><img data-src='/uploads/orv.jpg'/></div><a class='nextpostslink' href='/manga/page/2/'>Next</a></body></html>"
+    },
+    {
+      "method": "GET",
+      "urlContains": "/manga/omni-reader/chapter-2/",
+      "body": "<html><body><div class='reading-content'><img class='wp-manga-chapter-img' data-src='/img/c2-1.jpg'/><img class='wp-manga-chapter-img' data-src='/img/c2-2.jpg'/></div></body></html>"
+    },
+    {
+      "method": "GET",
+      "urlContains": "/manga/omni-reader/",
+      "body": "<html><body><div class='post-title'><h1>Omniscient Reader</h1></div><div class='summary_image'><img data-src='/uploads/orv-hd.jpg'/></div><div class='author-content'><a>Sing Shong</a></div><div class='genres-content'><a>Action</a><a>Fantasy</a></div><div class='description-summary'><div class='summary__content'><p>Only I know the end of this world.</p></div></div><div class='post-status'><div class='summary-content'>Ongoing</div></div></body></html>"
+    },
+    {
+      "method": "POST",
+      "urlContains": "/manga/omni-reader/ajax/chapters/",
+      "body": "<ul><li class='wp-manga-chapter'><a href='https://demo-madara.example/manga/omni-reader/chapter-2/'>Chapter 2</a><span class='chapter-release-date'><i>2025-02-01</i></span></li><li class='wp-manga-chapter'><a href='https://demo-madara.example/manga/omni-reader/chapter-1/'>Chapter 1</a><span class='chapter-release-date'><i>2025-01-25</i></span></li></ul>"
+    }
+  ],
+  "calls": [
+    {
+      "operation": "popular",
+      "input": { "page": 1 },
+      "expect": {
+        "hasNextPage": true,
+        "itemCount": 1,
+        "items": [
+          {
+            "url": "/manga/omni-reader/",
+            "title": "Omniscient Reader",
+            "thumbnailUrl": "https://demo-madara.example/uploads/orv.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "details",
+      "input": {
+        "manga": { "url": "/manga/omni-reader/", "title": "" }
+      },
+      "expect": {
+        "title": "Omniscient Reader",
+        "status": "ONGOING",
+        "authors": ["Sing Shong"],
+        "genres": ["Action", "Fantasy"],
+        "thumbnailUrl": "https://demo-madara.example/uploads/orv-hd.jpg"
+      }
+    },
+    {
+      "operation": "chapters",
+      "input": {
+        "manga": { "url": "/manga/omni-reader/", "title": "Omniscient Reader" }
+      },
+      "expect": {
+        "itemCount": 2,
+        "items": [
+          { "url": "/manga/omni-reader/chapter-2/", "name": "Chapter 2", "number": 2.0 },
+          { "url": "/manga/omni-reader/chapter-1/", "name": "Chapter 1", "number": 1.0 }
+        ]
+      }
+    },
+    {
+      "operation": "pages",
+      "input": {
+        "chapter": { "url": "/manga/omni-reader/chapter-2/", "name": "Chapter 2" }
+      },
+      "expect": {
+        "itemCount": 2,
+        "items": [
+          { "index": 0, "imageUrl": "https://demo-madara.example/img/c2-1.jpg" },
+          { "index": 1, "imageUrl": "https://demo-madara.example/img/c2-2.jpg" }
+        ]
+      }
+    }
+  ]
+}

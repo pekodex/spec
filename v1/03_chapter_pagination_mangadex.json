@@ -1,0 +1,145 @@
+{
+  "name": "Chapter Pagination — MangaDex multi-page feed + deduplication + @Home pages",
+  "manifestPath": "sources/mangadex.json",
+  "language": "en",
+  "mocks": [
+    {
+      "method": "GET",
+      "urlContains": "/manga/uuid-one-piece/feed",
+      "urlContainsAll": ["offset=0"],
+      "body": {
+        "offset": 0,
+        "limit": 500,
+        "total": 502,
+        "data": [
+          {
+            "id": "ch-502",
+            "attributes": {
+              "volume": "50",
+              "chapter": "502",
+              "title": "Page One Cap",
+              "translatedLanguage": "en",
+              "pages": 19,
+              "publishAt": "2024-05-02T12:00:00Z"
+            },
+            "relationships": [
+              { "type": "scanlation_group", "attributes": { "name": "TCB" } }
+            ]
+          },
+          {
+            "id": "ch-empty",
+            "attributes": {
+              "volume": "50",
+              "chapter": "501.5",
+              "title": "External Only",
+              "translatedLanguage": "en",
+              "pages": 0,
+              "publishAt": "2024-05-01T12:00:00Z"
+            },
+            "relationships": []
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "urlContains": "/manga/uuid-one-piece/feed",
+      "urlContainsAll": ["offset=500"],
+      "body": {
+        "offset": 500,
+        "limit": 500,
+        "total": 502,
+        "data": [
+          {
+            "id": "ch-502",
+            "attributes": {
+              "volume": "50",
+              "chapter": "502",
+              "title": "Duplicate on page 2",
+              "translatedLanguage": "en",
+              "pages": 19,
+              "publishAt": "2024-05-02T12:00:00Z"
+            },
+            "relationships": []
+          },
+          {
+            "id": "ch-1",
+            "attributes": {
+              "volume": "1",
+              "chapter": "1",
+              "title": "Romance Dawn",
+              "translatedLanguage": "en",
+              "pages": 54,
+              "publishAt": "2020-01-01T00:00:00Z"
+            },
+            "relationships": [
+              { "type": "scanlation_group", "attributes": { "name": "Official" } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "urlContains": "/at-home/server/ch-1",
+      "body": {
+        "baseUrl": "https://uploads.mangadex.org",
+        "chapter": {
+          "hash": "abc123",
+          "data": ["01.png", "02.png"]
+        }
+      }
+    }
+  ],
+  "calls": [
+    {
+      "operation": "chapters",
+      "input": {
+        "manga": {
+          "url": "uuid-one-piece",
+          "id": "uuid-one-piece",
+          "title": "One Piece",
+          "memo": { "id": "uuid-one-piece" }
+        }
+      },
+      "expect": {
+        "itemCount": 2,
+        "items": [
+          {
+            "url": "ch-502",
+            "name": "Vol. 50 Ch. 502 - Page One Cap",
+            "number": 502.0,
+            "scanlator": "TCB"
+          },
+          {
+            "url": "ch-1",
+            "name": "Vol. 1 Ch. 1 - Romance Dawn",
+            "number": 1.0,
+            "scanlator": "Official"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "pages",
+      "input": {
+        "chapter": { "url": "ch-1", "name": "Ch. 1" }
+      },
+      "expect": {
+        "itemCount": 2,
+        "items": [
+          {
+            "index": 0,
+            "imageUrl": "https://uploads.mangadex.org/data/abc123/01.png",
+            "headers": { "Referer": "https://mangadex.org/" }
+          },
+          {
+            "index": 1,
+            "imageUrl": "https://uploads.mangadex.org/data/abc123/02.png",
+            "headers": { "Referer": "https://mangadex.org/" }
+          }
+        ]
+      }
+    }
+  ]
+}

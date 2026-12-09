@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pekodex Source Manifest v1",
+  "description": "Declarative specification describing how to scrape a manga source without custom code.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "baseUrl"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "extends": { "type": "string", "minLength": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "baseUrl": { "type": "string", "format": "uri" },
+    "mirrors": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" }
+    },
+    "languages": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "langMap": { "type": "object" },
+    "contentWarning": { "type": "string", "enum": ["SAFE", "MIXED", "NSFW"] },
+    "defaults": { "type": "object" },
+    "http": {
+      "type": "object",
+      "properties": {
+        "headers": { "type": "object" },
+        "strictJsonContentType": { "type": "boolean" },
+        "rateLimitPerSecond": { "type": "number", "minimum": 0 },
+        "timeoutSeconds": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "imageHeaders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hostSuffixes": { "type": "array", "items": { "type": "string" } },
+          "headers": { "type": "object" }
+        }
+      }
+    },
+    "webUrls": {
+      "type": "object",
+      "properties": {
+        "manga": { "type": "string" },
+        "chapter": { "type": "string" }
+      }
+    },
+    "filters": { "type": "array" },
+    "operations": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/operation" }
+    }
+  },
+  "$defs": {
+    "pagination": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean", "default": true },
+        "maxPages": { "type": "integer", "minimum": 1, "maximum": 200, "default": 20 },
+        "startPage": { "type": "integer", "minimum": 0, "default": 1 },
+        "pageSize": { "type": "integer", "minimum": 0, "default": 0 },
+        "hasNextPage": { "type": "string" },
+        "hasNextSelector": { "type": "string" },
+        "nextUrlSelector": { "type": "string" },
+        "nextUrlPath": { "type": "string" }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "properties": {
+        "delegateTo": { "type": "string" },
+        "overrideVars": { "type": "object" },
+        "ensure": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["ifMissing", "run"],
+            "properties": {
+              "ifMissing": { "type": "string" },
+              "run": { "type": "string" }
+            }
+          }
+        },
+        "method": { "type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+        "path": { "type": "string" },
+        "headers": { "type": "object" },
+        "query": { "type": "object" },
+        "body": {},
+        "bodyType": { "type": "string", "enum": ["none", "json", "form", "text"] },
+        "responseType": { "type": "string", "enum": ["json", "html"] },
+        "root": { "type": "string" },
+        "items": { "type": "string" },
+        "filter": { "type": "string" },
+        "hasNextPage": { "type": "string" },
+        "hasNextSelector": { "type": "string" },
+        "nextCursor": { "type": "string" },
+        "reverseItems": { "type": "boolean" },
+        "pagination": { "$ref": "#/$defs/pagination" },
+        "map": { "type": "object" },
+        "afterFireAndForget": { "type": "object" }
+      }
+    }
+  }
+}

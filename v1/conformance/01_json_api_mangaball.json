@@ -1,0 +1,153 @@
+{
+  "name": "JSON API — MangaBall popular, details, chapters (ensure + blacklist) and pages",
+  "manifestPath": "manifests/mangaball.json",
+  "language": "pt-BR",
+  "mocks": [
+    {
+      "method": "GET",
+      "urlContains": "/api/v1/title/search-advanced",
+      "body": {
+        "data": [
+          {
+            "id": "998877",
+            "slug": "solo-leveling-123",
+            "name": "Solo Leveling",
+            "image": {
+              "cover": { "path": "123\\cover.jpg" }
+            }
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "total_pages": 3
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "urlContains": "/api/v1/title/detail/solo-leveling-123",
+      "body": {
+        "data": {
+          "id": "998877",
+          "slug": "solo-leveling-123",
+          "name": "Solo Leveling",
+          "status": "completed",
+          "description": ["Hunter Sung Jinwoo."],
+          "author": [{ "name": "Chugong" }],
+          "tags": [{ "name": "Action" }],
+          "image": { "file": "https://cdn.mangaball.net/covers/123-hd.jpg" }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "urlContains": "/api/v1/chapter/chapter-listing-by-title-id",
+      "body": {
+        "data": [
+          {
+            "id": "ch-pt-1",
+            "name": "Chapter 1",
+            "number": 1,
+            "volume": 1,
+            "lang": "pt-br",
+            "created_at": "2024-01-15T10:00:00Z",
+            "group": { "name": "GoodScan" }
+          },
+          {
+            "id": "ch-pt-1-spam",
+            "name": "Chapter 1 (Spam)",
+            "number": 1,
+            "volume": 1,
+            "lang": "pt-br",
+            "created_at": "2024-01-15T10:00:00Z",
+            "group": { "name": "SpamScan" }
+          },
+          {
+            "id": "ch-en-1",
+            "name": "Chapter 1 EN",
+            "number": 1,
+            "volume": 1,
+            "lang": "en",
+            "created_at": "2024-01-15T10:00:00Z",
+            "group": { "name": "EngScan" }
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "urlContains": "/api/v1/chapter-detail",
+      "body": {
+        "data": {
+          "chapter": {
+            "pages": [
+              "https://img.red-and-blue.net/p1.webp",
+              "https://cdn.mangaball.net/p2.webp"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "urlContains": "/api/v1/views/update",
+      "body": { "ok": true }
+    }
+  ],
+  "calls": [
+    {
+      "operation": "popular",
+      "input": { "page": 1 },
+      "expect": {
+        "hasNextPage": true,
+        "itemCount": 1,
+        "items": [
+          {
+            "url": "solo-leveling-123",
+            "title": "Solo Leveling",
+            "thumbnailUrl": "https://bulbasaur.poke-black-and-white.net/covers/123/cover.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "chapters",
+      "input": {
+        "manga": { "url": "solo-leveling-123", "title": "Solo Leveling" },
+        "scanlatorBlacklist": ["SpamScan"]
+      },
+      "expect": {
+        "itemCount": 1,
+        "items": [
+          {
+            "url": "ch-pt-1",
+            "name": "Vol. 1 Chapter 1",
+            "number": 1.0,
+            "scanlator": "GoodScan"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "pages",
+      "input": {
+        "chapter": { "url": "ch-pt-1", "name": "Vol. 1 Chapter 1" }
+      },
+      "expect": {
+        "itemCount": 2,
+        "items": [
+          {
+            "index": 0,
+            "imageUrl": "https://img.red-and-blue.net/p1.webp",
+            "headers": { "Referer": "https://mangaball.net/" }
+          },
+          {
+            "index": 1,
+            "imageUrl": "https://cdn.mangaball.net/p2.webp",
+            "headers": { "Referer": "https://mangaball.net/" }
+          }
+        ]
+      }
+    }
+  ]
+}
