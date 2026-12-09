@@ -26,6 +26,7 @@
       "properties": {
         "headers": { "type": "object" },
         "strictJsonContentType": { "type": "boolean" },
+        "preferHttp1": { "type": "boolean" },
         "rateLimitPerSecond": { "type": "number", "minimum": 0 },
         "timeoutSeconds": { "type": "integer", "minimum": 1 }
       }
