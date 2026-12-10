@@ -1,0 +1,135 @@
+{
+  "organization": "pekodex",
+  "organizationUrl": "https://github.com/pekodex",
+  "brandName": "Pekodex",
+  "footerNote": "Part of the <a href=\"https://github.com/pekodex\"><strong>Pekodex</strong></a> ecosystem · Built for Kiwi Mangá",
+  "repositories": [
+    {
+      "id": "spec",
+      "label": "Spec",
+      "title": "Pekodex Specification",
+      "repo": "pekodex/spec",
+      "url": "https://github.com/pekodex/spec",
+      "logo": "assets/logo.png",
+      "logoWidth": 140,
+      "tagline": "Language-agnostic specification, JSON Schema, and Golden Conformance Suite for the Pekodex v1 declarative manga scraping engine.",
+      "ecosystemDescription": "Language-agnostic specification, JSON Schema & Golden Conformance Suite",
+      "badges": [
+        {
+          "alt": "CI",
+          "src": "https://img.shields.io/github/actions/workflow/status/pekodex/spec/ci.yml?branch=main&style=flat-square&label=CI",
+          "href": "https://github.com/pekodex/spec/actions/workflows/ci.yml"
+        },
+        {
+          "alt": "JSON Schema Draft 2020-12",
+          "src": "https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-334155?style=flat-square",
+          "href": "./v1/source.schema.json"
+        },
+        {
+          "alt": "Pekodex v1",
+          "src": "https://img.shields.io/badge/Pekodex-v1-2EA44F?style=flat-square",
+          "href": "https://github.com/pekodex/spec"
+        },
+        {
+          "alt": "MIT License",
+          "src": "https://img.shields.io/badge/License-MIT-blue?style=flat-square",
+          "href": "./LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "label": "Sources",
+      "title": "Pekodex Sources",
+      "repo": "pekodex/sources",
+      "url": "https://github.com/pekodex/sources",
+      "logo": "assets/logo.png",
+      "logoWidth": 140,
+      "tagline": "Official catalog of declarative Pekodex v1 manga source manifests, shared theme presets, health inventory, and AI contributor tooling.",
+      "ecosystemDescription": "Official catalog of declarative source manifests, presets & AI tooling",
+      "badges": [
+        {
+          "alt": "Validate Manifests",
+          "src": "https://img.shields.io/github/actions/workflow/status/pekodex/sources/validate.yml?branch=main&style=flat-square&label=Validate",
+          "href": "https://github.com/pekodex/sources/actions/workflows/validate.yml"
+        },
+        {
+          "alt": "Pekodex v1",
+          "src": "https://img.shields.io/badge/Pekodex-v1-2EA44F?style=flat-square",
+          "href": "https://github.com/pekodex/spec"
+        },
+        {
+          "alt": "MIT License",
+          "src": "https://img.shields.io/badge/License-MIT-blue?style=flat-square",
+          "href": "./LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "go",
+      "label": "Go",
+      "title": "Pekodex Go",
+      "repo": "pekodex/go",
+      "url": "https://github.com/pekodex/go",
+      "logo": "assets/logo.png",
+      "logoWidth": 140,
+      "tagline": "Official Go runtime, single-binary CLI, and MCP server for the Pekodex v1 declarative manga scraping engine.",
+      "ecosystemDescription": "Official Go runtime, single-binary `pekodex` CLI & MCP server",
+      "badges": [
+        {
+          "alt": "Go Reference",
+          "src": "https://img.shields.io/badge/Go-Reference-00ADD8?style=flat-square&logo=go&logoColor=white",
+          "href": "https://pkg.go.dev/github.com/pekodex/go"
+        },
+        {
+          "alt": "CI",
+          "src": "https://img.shields.io/github/actions/workflow/status/pekodex/go/ci.yml?branch=main&style=flat-square&label=CI",
+          "href": "https://github.com/pekodex/go/actions/workflows/ci.yml"
+        },
+        {
+          "alt": "Pekodex v1",
+          "src": "https://img.shields.io/badge/Pekodex-v1-2EA44F?style=flat-square",
+          "href": "https://github.com/pekodex/spec"
+        },
+        {
+          "alt": "MIT License",
+          "src": "https://img.shields.io/badge/License-MIT-blue?style=flat-square",
+          "href": "./LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "dart",
+      "label": "Dart",
+      "title": "Pekodex Dart",
+      "repo": "pekodex/dart",
+      "url": "https://github.com/pekodex/dart",
+      "logo": "assets/logo.png",
+      "logoWidth": 140,
+      "tagline": "Official pure-Dart runtime, CLI, and MCP server for the Pekodex v1 declarative manga scraping engine.",
+      "ecosystemDescription": "Official pure-Dart runtime, `peko` CLI & MCP server for Flutter and Dart",
+      "badges": [
+        {
+          "alt": "pub package",
+          "src": "https://img.shields.io/pub/v/pekodex?style=flat-square&logo=dart&color=0175C2",
+          "href": "https://pub.dev/packages/pekodex"
+        },
+        {
+          "alt": "CI",
+          "src": "https://img.shields.io/github/actions/workflow/status/pekodex/dart/ci.yml?branch=main&style=flat-square&label=CI",
+          "href": "https://github.com/pekodex/dart/actions/workflows/ci.yml"
+        },
+        {
+          "alt": "Pekodex v1",
+          "src": "https://img.shields.io/badge/Pekodex-v1-2EA44F?style=flat-square",
+          "href": "https://github.com/pekodex/spec"
+        },
+        {
+          "alt": "MIT License",
+          "src": "https://img.shields.io/badge/License-MIT-blue?style=flat-square",
+          "href": "./LICENSE"
+        }
+      ]
+    }
+  ]
+}
