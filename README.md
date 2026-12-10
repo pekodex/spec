@@ -1,6 +1,23 @@
-# Pekodex Specification (`spec`)
+<div align="center">
+  <img src="assets/logo.png" alt="Pekodex Specification" width="140" />
 
-Language-agnostic specification, JSON Schema, and Golden Conformance Suite for the **Pekodex v1** declarative manga scraping engine.
+  <h1>Pekodex Specification</h1>
+
+  <p><strong>Language-agnostic specification, JSON Schema, and Golden Conformance Suite for the Pekodex v1 declarative manga scraping engine.</strong></p>
+
+  <p>
+    <a href="./v1/source.schema.json"><img src="https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-334155?style=flat-square" alt="JSON Schema Draft 2020-12" /></a>
+    <a href="https://github.com/pekodex/spec"><img src="https://img.shields.io/badge/Pekodex-v1-2EA44F?style=flat-square" alt="Pekodex v1" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License" /></a>
+  </p>
+
+  <p>
+    <a href="https://github.com/pekodex/spec"><strong>Spec</strong></a> ·
+    <a href="https://github.com/pekodex/sources">Sources</a> ·
+    <a href="https://github.com/pekodex/go">Go</a> ·
+    <a href="https://github.com/pekodex/dart">Dart</a>
+  </p>
+</div>
 
 ## Structure
 
@@ -10,13 +27,6 @@ Language-agnostic specification, JSON Schema, and Golden Conformance Suite for t
   - `02_html_preset_madara.json` — `extends` preset inheritance and HTML/CSS extraction (`::text`, `::attr(...)`, `::html`).
   - `03_chapter_pagination_mangadex.json` — Multi-page automatic chapter pagination, deduplication, and `@Home` page assembly.
   - `manifests/` — Self-contained reference manifests used by the conformance runner.
-
-## Ecosystem Repositories
-
-- [`pekodex/spec`](https://github.com/pekodex/spec) — Specification & Golden Conformance Suite
-- [`pekodex/sources`](https://github.com/pekodex/sources) — Declarative source manifests, theme presets & AI contributor tooling
-- [`pekodex/go`](https://github.com/pekodex/go) — Official Go runtime, `pekodex` CLI & MCP server
-- [`pekodex/dart`](https://github.com/pekodex/dart) — Official Dart/Flutter runtime
 
 ## Running Conformance in a Runtime
 
@@ -30,6 +40,19 @@ PEKODEX_SPEC_DIR=../spec go test -v ./...
 PEKODEX_SPEC_DIR=../spec dart test test/conformance_suite_test.dart
 ```
 
+## Ecosystem
+
+| Repository | Description |
+| --- | --- |
+| [`pekodex/spec`](https://github.com/pekodex/spec) | Language-agnostic specification, JSON Schema & Golden Conformance Suite |
+| [`pekodex/sources`](https://github.com/pekodex/sources) | Official catalog of declarative source manifests, presets & AI tooling |
+| [`pekodex/go`](https://github.com/pekodex/go) | Official Go runtime, single-binary `pekodex` CLI & MCP server |
+| [`pekodex/dart`](https://github.com/pekodex/dart) | Official pure-Dart runtime, `peko` CLI & MCP server for Flutter and Dart |
+
 ## License
 
 MIT — see [`LICENSE`](./LICENSE).
+
+<div align="center">
+  <sub>Part of the <a href="https://github.com/pekodex"><strong>Pekodex</strong></a> ecosystem · Built for Kiwi Mangá</sub>
+</div>
