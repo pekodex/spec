@@ -15,7 +15,8 @@
     "mirror_failover",
     "rate_limit_retry_after_backoff",
     "observer_hooks",
-    "request_cancellation"
+    "request_cancellation",
+    "multilingual_date_parsing"
   ],
   "wafScan": {
     "maxPrefixBytes": 8192
@@ -48,6 +49,91 @@
           "lang": "en"
         },
         "expectedBodyCanonical": "{\"lang\":\"en\",\"title_id\":\"abc-123\"}"
+      }
+    ]
+  },
+  "dateParsing": {
+    "description": "Canonical date parsing vectors every Pekodex client must resolve accurately across ISO-8601, Unix epochs, numeric dates, and localized month names (EN, PT, ES, FR, DE, IT, RU).",
+    "vectors": [
+      {
+        "name": "iso_local_datetime_utc",
+        "input": "2026-11-10T14:30:00",
+        "expectedDate": "2026-11-10"
+      },
+      {
+        "name": "unix_epoch_seconds_string",
+        "input": "1747612800",
+        "expectedDate": "2025-05-19"
+      },
+      {
+        "name": "english_abbreviated_month_comma",
+        "input": "Nov 13, 2025",
+        "expectedDate": "2025-11-13"
+      },
+      {
+        "name": "english_abbreviated_month_zero_padded",
+        "input": "Dec 01, 2025",
+        "expectedDate": "2025-12-01"
+      },
+      {
+        "name": "english_day_dash_month_year",
+        "input": "02-Jan-2006",
+        "expectedDate": "2006-01-02"
+      },
+      {
+        "name": "spanish_abbreviated_month_dot",
+        "input": "mar. 29, 2019",
+        "expectedDate": "2019-03-29"
+      },
+      {
+        "name": "spanish_full_month_with_de",
+        "input": "29 de marzo de 2019",
+        "expectedDate": "2019-03-29"
+      },
+      {
+        "name": "portuguese_accented_month",
+        "input": "29 março 2019",
+        "expectedDate": "2019-03-29"
+      },
+      {
+        "name": "portuguese_abbreviated_with_de",
+        "input": "19 de mai. de 2025",
+        "expectedDate": "2025-05-19"
+      },
+      {
+        "name": "french_accented_month",
+        "input": "29 août 2019",
+        "expectedDate": "2019-08-29"
+      },
+      {
+        "name": "italian_abbreviated_month",
+        "input": "29 set. 2019",
+        "expectedDate": "2019-09-29"
+      },
+      {
+        "name": "german_umlaut_month",
+        "input": "29 März 2019",
+        "expectedDate": "2019-03-29"
+      },
+      {
+        "name": "russian_genitive_month",
+        "input": "29 марта 2019",
+        "expectedDate": "2019-03-29"
+      },
+      {
+        "name": "russian_abbreviated_month_dot",
+        "input": "29 дек. 2019",
+        "expectedDate": "2019-12-29"
+      },
+      {
+        "name": "numeric_iso_slash",
+        "input": "2025/05/19",
+        "expectedDate": "2025-05-19"
+      },
+      {
+        "name": "numeric_dmy_dot",
+        "input": "29.03.2019",
+        "expectedDate": "2019-03-29"
       }
     ]
   }

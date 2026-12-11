@@ -50,3 +50,19 @@ custom_rules:
     exclude_paths: ["**/*_test.go", "test/**", "tests/**"]
     require_regex: '(StopWhen|stopWhen|stop_when)'
     guidance: "Support early-stop predicates during chapter pagination to avoid fetching all historical pages on incremental syncs."
+
+  - id: pekodex.multilingual-date-parsing-required
+    description: "Every Pekodex client must parse localized/multilingual date strings (EN, PT, ES, FR, DE, IT, RU) in parseDate instead of only ISO-8601."
+    severity: gate
+    paths: ["**/*.go", "**/*.dart", "**/*.py", "**/*.rb", "**/*.ts"]
+    exclude_paths: ["**/*_test.go", "test/**", "tests/**"]
+    require_regex: '(января|августа|декабря)'
+    guidance: "Implement multilingual month-name and relative-date parsing in parseDate matching spec/v1/client_contract.json dateParsing vectors."
+
+  - id: pekodex.regex-transform-alias-required
+    description: "Every Pekodex client must support both 'regex' and 'regexExtract' transform operation names."
+    severity: gate
+    paths: ["**/*.go", "**/*.dart", "**/*.py", "**/*.rb", "**/*.ts"]
+    exclude_paths: ["**/*_test.go", "test/**", "tests/**"]
+    require_regex: '(case\s+[''"]regex[''"]|case\s+"regex",\s*"regexextract")'
+    guidance: "Support 'regex' as an alias of 'regexExtract' in transform pipelines so manifests using either name work consistently."
