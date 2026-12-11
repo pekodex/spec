@@ -68,6 +68,20 @@
         "nextUrlPath": { "type": "string" }
       }
     },
+    "cacheHint": {
+      "type": "object",
+      "description": "Declarative caching hints for clients to optimize HTTP and semantic caching without URL heuristics.",
+      "properties": {
+        "ttlSeconds": { "type": "integer", "minimum": 0 },
+        "staleWhileRevalidateSeconds": { "type": "integer", "minimum": 0 },
+        "ephemeralUrls": { "type": "boolean", "default": false },
+        "readOnly": { "type": "boolean" },
+        "varyBy": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "operation": {
       "type": "object",
       "properties": {
@@ -99,6 +113,7 @@
         "nextCursor": { "type": "string" },
         "reverseItems": { "type": "boolean" },
         "pagination": { "$ref": "#/$defs/pagination" },
+        "cache": { "$ref": "#/$defs/cacheHint" },
         "map": { "type": "object" },
         "afterFireAndForget": { "type": "object" }
       }
