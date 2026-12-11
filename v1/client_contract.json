@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "description": "Cross-language Pekodex client performance, caching, and resilience contract. Every official or community client (Go, Dart, Python, Ruby, Rust, TypeScript, etc.) must satisfy these requirements and match the canonical cache key test vectors.",
+  "requiredCapabilities": [
+    "single_parse_per_response",
+    "memoized_expressions",
+    "waf_prefix_scan_8kb",
+    "request_semantic_metadata",
+    "manifest_cache_hints",
+    "canonical_cache_key_v1",
+    "conditional_http_304",
+    "singleflight_coalescing",
+    "caching_http_transport",
+    "incremental_chapter_pagination",
+    "mirror_failover",
+    "rate_limit_retry_after_backoff",
+    "observer_hooks",
+    "request_cancellation"
+  ],
+  "wafScan": {
+    "maxPrefixBytes": 8192
+  },
+  "canonicalCacheKey": {
+    "format": "v1|<sourceId>|<operation>|<METHOD>|<normalizedUrl>|<bodyHash>",
+    "hashAlgorithm": "fnv1a-32-hex-8",
+    "emptyBodyToken": "-",
+    "emptyFieldToken": "_",
+    "vectors": [
+      {
+        "name": "simple_get_sorted_query",
+        "sourceId": "MangaDex",
+        "operation": "search",
+        "method": "get",
+        "url": "https://API.MangaDex.org/manga?title=One+Piece&limit=20&includes[]=cover_art",
+        "bodyType": "none",
+        "body": null,
+        "expectedKey": "v1|mangadex|search|GET|https://api.mangadex.org/manga?includes%5B%5D=cover_art&limit=20&title=One+Piece|-"
+      },
+      {
+        "name": "readonly_post_json_canonical_keys",
+        "sourceId": "mangaball",
+        "operation": "chapters",
+        "method": "POST",
+        "url": "https://mangaball.net/api/v1/chapter/chapter-listing-by-title-id",
+        "bodyType": "json",
+        "body": {
+          "title_id": "abc-123",
+          "lang": "en"
+        },
+        "expectedBodyCanonical": "{\"lang\":\"en\",\"title_id\":\"abc-123\"}"
+      }
+    ]
+  }
+}

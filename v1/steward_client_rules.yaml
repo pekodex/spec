@@ -1,0 +1,52 @@
+# Reusable Steward custom_rules template for Pekodex client runtimes
+# (Go, Dart, Python, Ruby, TypeScript, etc.).
+# Copy or adapt into each client repository's steward.yaml so Steward enforces
+# cross-client performance, caching, and resilience invariants automatically.
+custom_rules:
+  - id: pekodex.waf-no-full-body-lowercase
+    description: "WAF detection must scan only the first 8192 bytes instead of lowercasing the entire HTTP response body."
+    severity: gate
+    paths: ["**/*.go", "**/*.dart", "**/*.py", "**/*.rb", "**/*.ts"]
+    exclude_paths: ["**/*_test.go", "test/**", "tests/**"]
+    forbid_regex: 'strings\.ToLower\(body\)|body\.toLowerCase\(\)|body\.lower\(\)'
+    guidance: "Slice the response body to at most 8192 bytes/chars before lowercasing for WAF detection."
+
+  - id: pekodex.canonical-cache-key-required
+    description: "Every Pekodex client must implement CanonicalCacheKey / canonicalCacheKey matching spec/v1/client_contract.json."
+    severity: gate
+    paths: ["**/*.go", "**/*.dart", "**/*.py", "**/*.rb", "**/*.ts"]
+    exclude_paths: ["**/*_test.go", "test/**", "tests/**"]
+    require_regex: '(CanonicalCacheKey|canonicalCacheKey|canonical_cache_key)'
+    guidance: "Expose deterministic canonical cache keys on outbound HTTP requests so all clients share identical cache key semantics."
+
+  - id: pekodex.cache-hint-required
+    description: "Every Pekodex client must parse and expose manifest operation cache hints."
+    severity: gate
+    paths: ["**/*.go", "**/*.dart", "**/*.py", "**/*.rb", "**/*.ts"]
+    exclude_paths: ["**/*_test.go", "test/**", "tests/**"]
+    require_regex: '(CacheHint|PekodexCacheHint|cache_hint)'
+    guidance: "Parse operations.<op>.cache from v1 manifests and attach CacheHint to outbound requests."
+
+  - id: pekodex.singleflight-transport-required
+    description: "Every Pekodex client must provide a composable singleflight HTTP transport wrapper."
+    severity: gate
+    paths: ["**/*.go", "**/*.dart", "**/*.py", "**/*.rb", "**/*.ts"]
+    exclude_paths: ["**/*_test.go", "test/**", "tests/**"]
+    require_regex: '(SingleflightHTTPClient|SingleflightPekodexHttpClient|SingleflightClient)'
+    guidance: "Provide a composable Singleflight transport wrapper to coalesce concurrent identical read-only requests."
+
+  - id: pekodex.caching-transport-304-required
+    description: "Every Pekodex client must support conditional HTTP 304 Not Modified revalidation."
+    severity: gate
+    paths: ["**/*.go", "**/*.dart", "**/*.py", "**/*.rb", "**/*.ts"]
+    exclude_paths: ["**/*_test.go", "test/**", "tests/**"]
+    require_regex: '(If-None-Match|if-none-match)'
+    guidance: "Support ETag / If-None-Match conditional requests and 304 Not Modified reuse in the caching transport."
+
+  - id: pekodex.incremental-chapters-required
+    description: "Every Pekodex client must support incremental chapter pagination early-stop (stopWhen / StopWhen / stop_when)."
+    severity: gate
+    paths: ["**/*.go", "**/*.dart", "**/*.py", "**/*.rb", "**/*.ts"]
+    exclude_paths: ["**/*_test.go", "test/**", "tests/**"]
+    require_regex: '(StopWhen|stopWhen|stop_when)'
+    guidance: "Support early-stop predicates during chapter pagination to avoid fetching all historical pages on incremental syncs."
