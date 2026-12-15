@@ -65,7 +65,10 @@
         "hasNextPage": { "type": "string" },
         "hasNextSelector": { "type": "string" },
         "nextUrlSelector": { "type": "string" },
-        "nextUrlPath": { "type": "string" }
+        "nextUrlPath": { "type": "string" },
+        "pageUrlsSelector": { "type": "string" },
+        "pageUrlsPath": { "type": "string" },
+        "concurrency": { "type": "integer", "minimum": 1, "maximum": 16, "default": 4 }
       }
     },
     "cacheHint": {
